@@ -38,3 +38,17 @@ Antonio, N., de Almeida, A. & Nunes, L. (2019). *Hotel booking demand datasets.*
 - Scores drop when the model predicts later periods, so it should be retrained regularly.
 - Most last-minute cancellations (0-7 days lead time) are missed.
 - The estimate is a warning for staff to check, not an automatic decision about a guest.
+
+## Batch scoring and data-drift check
+
+The app has two tabs. **Single booking** scores one booking and explains it with SHAP.
+**Batch (CSV file)** takes a CSV with up to 5,000 bookings (a template can be downloaded
+in the app), checks every row, scores the valid ones and ranks them from the highest to
+the lowest risk. Rejected rows are listed with the reason.
+
+The batch tab also compares the uploaded file with the training data (`drift.py`,
+`drift_reference.json`) and warns when the file looks different, because the notebook
+(section 5.8) showed that the models get worse when the data shifts over time.
+
+Files: `app.py`, `features.py`, `drift.py`, `final_model.joblib`, `best_model.joblib`,
+`schema.json`, `drift_reference.json`, `requirements.txt`.
